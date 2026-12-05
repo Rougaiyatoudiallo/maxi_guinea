@@ -3,6 +3,7 @@ import '../theme/app_theme.dart';
 import 'accueil_screen.dart';
 import 'categories_screen.dart';
 import 'panier_screen.dart';
+import 'profil_screen.dart';
 
 class NavigationScreen extends StatefulWidget {
   const NavigationScreen({super.key});
@@ -18,7 +19,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
     AccueilScreen(),
     CategoriesScreen(),
     PanierScreen(),
-    Center(child: Text('Profil')),
+    ProfilScreen(),
   ];
 
   @override

@@ -4,9 +4,10 @@ import '../models/produit.dart';
 class PanierService extends ChangeNotifier {
   // produit -> quantité (en mémoire)
   final Map<Produit, int> _articles = {};
-  int _numeroCommande = 0;
+  final List<String> _commandes = [];
 
   Map<Produit, int> get articles => Map.unmodifiable(_articles);
+  List<String> get commandes => List.unmodifiable(_commandes);
 
   int get total => _articles.entries
       .fold(0, (somme, e) => somme + e.key.prix * e.value);
@@ -27,12 +28,14 @@ class PanierService extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Vide le panier et retourne le numéro de la commande
+  // Enregistre la commande, vide le panier et retourne le numéro
   String confirmerCommande() {
-    _numeroCommande++;
+    final numero =
+        'MG-${(_commandes.length + 1).toString().padLeft(4, '0')}';
+    _commandes.add('$numero : articles pour $total GNF');
     _articles.clear();
     notifyListeners();
-    return 'MG-${_numeroCommande.toString().padLeft(4, '0')}';
+    return numero;
   }
 }
 
