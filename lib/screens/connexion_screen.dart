@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'inscription_screen.dart';
 
 class ConnexionScreen extends StatefulWidget {
   const ConnexionScreen({super.key});
@@ -89,6 +90,17 @@ class _ConnexionScreenState extends State<ConnexionScreen> {
               ElevatedButton(
                 onPressed: _seConnecter,
                 child: const Text('Se connecter'),
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const InscriptionScreen(),
+                    ),
+                  );
+                },
+                child: const Text('Créer un compte'),
               ),
             ],
           ),
