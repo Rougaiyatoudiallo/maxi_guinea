@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'inscription_screen.dart';
+import 'navigation_screen.dart';
 
 class ConnexionScreen extends StatefulWidget {
   const ConnexionScreen({super.key});
@@ -21,10 +22,13 @@ class _ConnexionScreenState extends State<ConnexionScreen> {
     super.dispose();
   }
 
+  // Connexion simulée : on vérifie seulement le format des champs
   void _seConnecter() {
     if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Connexion réussie')),
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const NavigationScreen()),
+        (route) => route.isFirst,
       );
     }
   }
