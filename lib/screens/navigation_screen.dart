@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'accueil_screen.dart';
 import 'categories_screen.dart';
+import 'panier_screen.dart';
 
 class NavigationScreen extends StatefulWidget {
   const NavigationScreen({super.key});
@@ -16,7 +17,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
   final List<Widget> _pages = const [
     AccueilScreen(),
     CategoriesScreen(),
-    Center(child: Text('Panier')),
+    PanierScreen(),
     Center(child: Text('Profil')),
   ];
 
