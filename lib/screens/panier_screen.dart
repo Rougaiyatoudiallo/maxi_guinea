@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/panier_service.dart';
+import 'livraison_screen.dart';
 
 class PanierScreen extends StatelessWidget {
   const PanierScreen({super.key});
@@ -56,6 +57,14 @@ class PanierScreen extends StatelessWidget {
                 'Total : ${panier.total} GNF',
                 style:
                     const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LivraisonScreen()),
+                ),
+                child: const Text('Passer la commande'),
               ),
             ],
           );
