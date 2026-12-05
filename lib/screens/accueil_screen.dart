@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import '../models/categorie.dart';
 import '../theme/app_theme.dart';
+import 'produits_screen.dart';
 
 class AccueilScreen extends StatelessWidget {
   const AccueilScreen({super.key});
+
+  void _ouvrir(BuildContext context, Widget ecran) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => ecran));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +20,17 @@ class AccueilScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          TextField(
+            readOnly: true,
+            onTap: () => _ouvrir(context, const ProduitsScreen()),
+            decoration: const InputDecoration(
+              hintText: 'Rechercher un produit',
+              prefixIcon: Icon(Icons.search),
+              filled: true,
+              fillColor: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 16),
           const Text(
             'Nos catégories',
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -28,24 +44,35 @@ class AccueilScreen extends StatelessWidget {
               for (final categorie in categories)
                 Card(
                   color: Colors.white,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(categorie.icone, size: 40, color: AppTheme.bleu),
-                      const SizedBox(height: 8),
-                      Text(categorie.nom, textAlign: TextAlign.center),
-                    ],
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => _ouvrir(
+                      context,
+                      ProduitsScreen(categorie: categorie.nom),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(categorie.icone, size: 40, color: AppTheme.bleu),
+                        const SizedBox(height: 8),
+                        Text(categorie.nom, textAlign: TextAlign.center),
+                      ],
+                    ),
                   ),
                 ),
             ],
           ),
           const SizedBox(height: 16),
-          const Card(
+          Card(
             color: Colors.white,
             child: ListTile(
-              leading: Icon(Icons.local_offer, color: AppTheme.bleu),
-              title: Text('Nos promotions'),
-              subtitle: Text('Découvrez les offres du moment'),
+              leading: const Icon(Icons.local_offer, color: AppTheme.bleu),
+              title: const Text('Nos promotions'),
+              subtitle: const Text('Découvrez les offres du moment'),
+              onTap: () => _ouvrir(
+                context,
+                const ProduitsScreen(promotions: true),
+              ),
             ),
           ),
         ],

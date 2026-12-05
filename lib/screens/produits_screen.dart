@@ -3,10 +3,10 @@ import '../models/produit.dart';
 import 'details_screen.dart';
 
 class ProduitsScreen extends StatefulWidget {
-  // null = tous les produits
-  final String? categorie;
+  final String? categorie; // null = tous les produits
+  final bool promotions;
 
-  const ProduitsScreen({super.key, this.categorie});
+  const ProduitsScreen({super.key, this.categorie, this.promotions = false});
 
   @override
   State<ProduitsScreen> createState() => _ProduitsScreenState();
@@ -15,18 +15,34 @@ class ProduitsScreen extends StatefulWidget {
 class _ProduitsScreenState extends State<ProduitsScreen> {
   String _recherche = '';
 
+  // Ignore les majuscules et les accents
+  String _simplifier(String texte) => texte
+      .toLowerCase()
+      .replaceAll(RegExp('[éèêë]'), 'e')
+      .replaceAll(RegExp('[àâ]'), 'a')
+      .replaceAll('œ', 'oe');
+
+  List<Produit> get _resultats {
+    // Quand on tape, on cherche dans tout le magasin
+    if (_recherche.trim().isNotEmpty) {
+      final mot = _simplifier(_recherche.trim());
+      return produits.where((p) => _simplifier(p.nom).contains(mot)).toList();
+    }
+    return produits.where((p) {
+      if (widget.promotions) return p.enPromotion;
+      return widget.categorie == null || p.categorie == widget.categorie;
+    }).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final resultats = produits.where((p) {
-      final bonneCategorie =
-          widget.categorie == null || p.categorie == widget.categorie;
-      final bonNom = p.nom.toLowerCase().contains(_recherche.toLowerCase());
-      return bonneCategorie && bonNom;
-    }).toList();
+    final resultats = _resultats;
+    final titre =
+        widget.promotions ? 'Promotions' : widget.categorie ?? 'Recherche';
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.categorie ?? 'Recherche'),
+        title: Text(titre),
         backgroundColor: Colors.transparent,
       ),
       body: Column(
@@ -36,7 +52,7 @@ class _ProduitsScreenState extends State<ProduitsScreen> {
             child: TextField(
               onChanged: (texte) => setState(() => _recherche = texte),
               decoration: const InputDecoration(
-                hintText: 'Rechercher un produit',
+                hintText: 'Rechercher dans tout le magasin',
                 prefixIcon: Icon(Icons.search),
                 filled: true,
                 fillColor: Colors.white,
@@ -55,7 +71,9 @@ class _ProduitsScreenState extends State<ProduitsScreen> {
                         child: ListTile(
                           leading: const Icon(Icons.shopping_bag),
                           title: Text(produit.nom),
-                          subtitle: Text('${produit.prix} GNF'),
+                          subtitle: Text(produit.enPromotion
+                              ? '${produit.prix} GNF (avant ${produit.ancienPrix} GNF)'
+                              : '${produit.prix} GNF'),
                           trailing: const Icon(Icons.chevron_right),
                           onTap: () => Navigator.push(
                             context,
