@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/produit.dart';
+import 'details_screen.dart';
 
 class ProduitsScreen extends StatefulWidget {
   // null = tous les produits
@@ -55,6 +56,13 @@ class _ProduitsScreenState extends State<ProduitsScreen> {
                           leading: const Icon(Icons.shopping_bag),
                           title: Text(produit.nom),
                           subtitle: Text('${produit.prix} GNF'),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => DetailsScreen(produit: produit),
+                            ),
+                          ),
                         ),
                       );
                     },
