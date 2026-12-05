@@ -1,5 +1,6 @@
 ﻿import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'connexion_screen.dart';
 
 class BienvenueScreen extends StatelessWidget {
   const BienvenueScreen({super.key});
@@ -35,12 +36,19 @@ class BienvenueScreen extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {}, // sera relié à l'étape 3
                 child: const Text('Commencer mes achats'),
               ),
               const SizedBox(height: 12),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const ConnexionScreen(),
+                    ),
+                  );
+                },
                 child: const Text('Se connecter'),
               ),
             ],
