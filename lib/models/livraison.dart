@@ -4,6 +4,7 @@ class Livraison {
   final String adresse;
   final String ville;
   final String date;
+  final bool ramassage;
 
   const Livraison({
     required this.nom,
@@ -11,5 +12,6 @@ class Livraison {
     required this.adresse,
     required this.ville,
     required this.date,
+    this.ramassage = false,
   });
 }

@@ -13,7 +13,7 @@ class RecapitulatifScreen extends StatefulWidget {
 }
 
 class _RecapitulatifScreenState extends State<RecapitulatifScreen> {
-  static const int _frais = 10000; // frais fictifs
+  int get _frais => widget.livraison.ramassage ? 0 : 10000; // frais fictifs
   String _paiement = 'livraison';
 
   void _confirmer() {
@@ -55,7 +55,7 @@ class _RecapitulatifScreenState extends State<RecapitulatifScreen> {
           ),
           const SizedBox(height: 12),
           Text('Sous-total : ${panier.total} GNF'),
-          const Text('Frais de livraison : $_frais GNF'),
+          Text('Frais de livraison : $_frais GNF'),
           Text(
             'Total : ${panier.total + _frais} GNF',
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),

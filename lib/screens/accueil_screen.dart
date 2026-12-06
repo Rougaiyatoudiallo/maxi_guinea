@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/categorie.dart';
 import '../theme/app_theme.dart';
+import 'magasins_screen.dart';
 import 'produits_screen.dart';
 
 class AccueilScreen extends StatelessWidget {
@@ -15,6 +16,13 @@ class AccueilScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Maxi Guinea'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.store),
+            tooltip: 'Nos magasins',
+            onPressed: () => _ouvrir(context, const MagasinsScreen()),
+          ),
+        ],
         backgroundColor: Colors.transparent,
       ),
       body: ListView(

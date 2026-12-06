@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/livraison.dart';
+import '../models/magasin.dart';
 import 'recapitulatif_screen.dart';
 
 class LivraisonScreen extends StatefulWidget {
@@ -16,6 +17,8 @@ class _LivraisonScreenState extends State<LivraisonScreen> {
   final _adresse = TextEditingController();
   final _ville = TextEditingController();
   final _date = TextEditingController();
+  bool _ramassage = false;
+  Magasin _magasin = magasins.first;
 
   @override
   void dispose() {
@@ -49,9 +52,10 @@ class _LivraisonScreenState extends State<LivraisonScreen> {
     final livraison = Livraison(
       nom: _nom.text,
       telephone: _telephone.text,
-      adresse: _adresse.text,
-      ville: _ville.text,
+      adresse: _ramassage ? 'Ramassage : ${_magasin.nom}' : _adresse.text,
+      ville: _ramassage ? _magasin.quartier : _ville.text,
       date: _date.text,
+      ramassage: _ramassage,
     );
 
     Navigator.push(
@@ -66,7 +70,7 @@ class _LivraisonScreenState extends State<LivraisonScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Informations de livraison'),
+        title: const Text('Réception de la commande'),
         backgroundColor: Colors.transparent,
       ),
       body: SingleChildScrollView(
@@ -75,10 +79,39 @@ class _LivraisonScreenState extends State<LivraisonScreen> {
           key: _formKey,
           child: Column(
             children: [
-              _champ('Nom complet du destinataire', _nom),
+              SegmentedButton<bool>(
+                segments: const [
+                  ButtonSegment(value: false, label: Text('Livraison')),
+                  ButtonSegment(value: true, label: Text('Ramassage')),
+                ],
+                selected: {_ramassage},
+                onSelectionChanged: (choix) =>
+                    setState(() => _ramassage = choix.first),
+              ),
+              const SizedBox(height: 16),
+              _champ('Nom complet', _nom),
               _champ('Numéro de téléphone', _telephone),
-              _champ('Adresse de livraison', _adresse),
-              _champ('Ville et quartier', _ville),
+              if (_ramassage)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: DropdownButtonFormField<Magasin>(
+                    initialValue: _magasin,
+                    decoration: const InputDecoration(
+                      labelText: 'Magasin',
+                      filled: true,
+                      fillColor: Colors.white,
+                    ),
+                    items: [
+                      for (final m in magasins)
+                        DropdownMenuItem(value: m, child: Text(m.nom)),
+                    ],
+                    onChanged: (m) => setState(() => _magasin = m!),
+                  ),
+                )
+              else ...[
+                _champ('Adresse de livraison', _adresse),
+                _champ('Ville et quartier', _ville),
+              ],
               _champ('Date et heure souhaitées', _date),
               ElevatedButton(
                 onPressed: _continuer,
