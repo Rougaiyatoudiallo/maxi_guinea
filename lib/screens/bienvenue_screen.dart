@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'connexion_screen.dart';
 import 'inscription_screen.dart';
-import 'navigation_screen.dart';
 
 class BienvenueScreen extends StatelessWidget {
   const BienvenueScreen({super.key});
@@ -11,8 +10,8 @@ class BienvenueScreen extends StatelessWidget {
     Navigator.push(context, MaterialPageRoute(builder: (_) => ecran));
   }
 
-  // Un emoji de décoration placé à une position précise
-  Widget _decor(String emoji, {double? haut, double? bas, double? gauche, double? droite}) {
+  Widget _decor(String emoji,
+      {double? haut, double? bas, double? gauche, double? droite}) {
     return Positioned(
       top: haut,
       bottom: bas,
@@ -47,7 +46,8 @@ class BienvenueScreen extends StatelessWidget {
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(32),
-                        child: Image.asset('assets/images/logo.png', height: 160),
+                        child:
+                            Image.asset('assets/images/logo.png', height: 160),
                       ),
                       const SizedBox(height: 24),
                       const Text(
@@ -68,8 +68,8 @@ class BienvenueScreen extends StatelessWidget {
                       const SizedBox(height: 32),
                       ElevatedButton(
                         onPressed: () =>
-                            _ouvrir(context, const NavigationScreen()),
-                        child: const Text('Commencer mes achats'),
+                            _ouvrir(context, const ConnexionScreen()),
+                        child: const Text('Se connecter'),
                       ),
                       const SizedBox(height: 12),
                       OutlinedButton(
@@ -78,16 +78,8 @@ class BienvenueScreen extends StatelessWidget {
                           minimumSize: const Size.fromHeight(48),
                         ),
                         onPressed: () =>
-                            _ouvrir(context, const ConnexionScreen()),
-                        child: const Text('Se connecter'),
-                      ),
-                      const SizedBox(height: 12),
-                      TextButton(
-                        style: TextButton.styleFrom(
-                            foregroundColor: Colors.white),
-                        onPressed: () =>
                             _ouvrir(context, const InscriptionScreen()),
-                        child: const Text('Nouveau client ? Créer un compte'),
+                        child: const Text('Créer un compte'),
                       ),
                     ],
                   ),

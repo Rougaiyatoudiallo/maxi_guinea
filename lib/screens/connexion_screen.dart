@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/compte_service.dart';
 import 'inscription_screen.dart';
 import 'navigation_screen.dart';
 
@@ -22,15 +23,19 @@ class _ConnexionScreenState extends State<ConnexionScreen> {
     super.dispose();
   }
 
-  // Connexion simulée : on vérifie seulement le format des champs
-  void _seConnecter() {
-    if (_formKey.currentState!.validate()) {
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (_) => const NavigationScreen()),
-        (route) => route.isFirst,
-      );
+  void _validerConnexion() {
+    if (!_formKey.currentState!.validate()) return;
+    final erreur = connecter(_email.text, _motDePasse.text);
+    if (erreur != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(erreur)));
+      return;
     }
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const NavigationScreen()),
+      (route) => false,
+    );
   }
 
   @override
@@ -51,7 +56,7 @@ class _ConnexionScreenState extends State<ConnexionScreen> {
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              const Text('Connectez-vous pour continuer vos achats.'),
+              const Text('Connectez-vous pour commencer vos achats.'),
               const SizedBox(height: 24),
               TextFormField(
                 controller: _email,
@@ -62,12 +67,9 @@ class _ConnexionScreenState extends State<ConnexionScreen> {
                   filled: true,
                   fillColor: Colors.white,
                 ),
-                validator: (valeur) {
-                  if (valeur == null || !valeur.contains('@')) {
-                    return 'Entrez une adresse e-mail valide';
-                  }
-                  return null;
-                },
+                validator: (v) => v == null || !v.contains('@')
+                    ? 'Entrez une adresse e-mail valide'
+                    : null,
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -79,31 +81,24 @@ class _ConnexionScreenState extends State<ConnexionScreen> {
                   filled: true,
                   fillColor: Colors.white,
                   suffixIcon: IconButton(
-                    icon: Icon(_cache ? Icons.visibility : Icons.visibility_off),
+                    icon: Icon(
+                        _cache ? Icons.visibility : Icons.visibility_off),
                     onPressed: () => setState(() => _cache = !_cache),
                   ),
                 ),
-                validator: (valeur) {
-                  if (valeur == null || valeur.length < 6) {
-                    return 'Au moins 6 caractères';
-                  }
-                  return null;
-                },
+                validator: (v) =>
+                    v == null || v.length < 6 ? 'Au moins 6 caractères' : null,
               ),
               const SizedBox(height: 24),
               ElevatedButton(
-                onPressed: _seConnecter,
+                onPressed: _validerConnexion,
                 child: const Text('Se connecter'),
               ),
               TextButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const InscriptionScreen(),
-                    ),
-                  );
-                },
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const InscriptionScreen()),
+                ),
                 child: const Text('Créer un compte'),
               ),
             ],

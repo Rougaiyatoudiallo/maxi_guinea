@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'screens/bienvenue_screen.dart';
+import 'screens/navigation_screen.dart';
 import 'services/base_de_donnees.dart';
+import 'services/compte_service.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -27,7 +29,8 @@ class MaxiGuineaApp extends StatelessWidget {
           ),
         ),
       ),
-      home: const BienvenueScreen(),
+      // Client déjà connecté : accueil. Sinon : écran de bienvenue
+      home: estConnecte ? const NavigationScreen() : const BienvenueScreen(),
     );
   }
 }

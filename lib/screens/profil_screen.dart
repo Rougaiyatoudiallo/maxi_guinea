@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/profil.dart';
+import '../services/compte_service.dart';
 import 'bienvenue_screen.dart';
 import 'commandes_screen.dart';
 
@@ -80,11 +81,14 @@ class _ProfilScreenState extends State<ProfilScreen> {
               ListTile(
                 leading: const Icon(Icons.logout),
                 title: const Text('Se déconnecter'),
-                onTap: () => Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(builder: (_) => const BienvenueScreen()),
-                  (route) => false,
-                ),
+                onTap: () {
+                  deconnecter();
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (_) => const BienvenueScreen()),
+                    (route) => false,
+                  );
+                },
               ),
             ],
           ),

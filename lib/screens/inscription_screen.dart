@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../services/compte_service.dart';
+import 'navigation_screen.dart';
 
 class InscriptionScreen extends StatefulWidget {
   const InscriptionScreen({super.key});
@@ -9,20 +11,23 @@ class InscriptionScreen extends StatefulWidget {
 
 class _InscriptionScreenState extends State<InscriptionScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _nom = TextEditingController();
+  final _email = TextEditingController();
   final _motDePasse = TextEditingController();
 
   @override
   void dispose() {
+    _nom.dispose();
+    _email.dispose();
     _motDePasse.dispose();
     super.dispose();
   }
 
-  // Évite de répéter le même code pour chaque champ
   Widget _champ(
     String libelle,
     IconData icone,
     String? Function(String?) validation, {
-    TextEditingController? controleur,
+    required TextEditingController controleur,
     bool cache = false,
   }) {
     return Padding(
@@ -42,12 +47,18 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
   }
 
   void _creerCompte() {
-    if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Compte créé')),
-      );
-      Navigator.pop(context); // retour à l'écran précédent
+    if (!_formKey.currentState!.validate()) return;
+    final erreur = creerCompte(_nom.text, _email.text, _motDePasse.text);
+    if (erreur != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(erreur)));
+      return;
     }
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const NavigationScreen()),
+      (route) => false,
+    );
   }
 
   @override
@@ -63,29 +74,22 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
           key: _formKey,
           child: Column(
             children: [
-              _champ(
-                'Nom complet',
-                Icons.person,
-                (v) => v == null || v.trim().isEmpty ? 'Entrez votre nom' : null,
-              ),
-              _champ(
-                'Adresse e-mail',
-                Icons.email,
-                (v) => v == null || !v.contains('@') ? 'E-mail invalide' : null,
-              ),
-              _champ(
-                'Mot de passe',
-                Icons.lock,
-                (v) => v == null || v.length < 6 ? 'Au moins 6 caractères' : null,
-                controleur: _motDePasse,
-                cache: true,
-              ),
+              _champ('Nom complet', Icons.person,
+                  (v) => v == null || v.trim().isEmpty ? 'Entrez votre nom' : null,
+                  controleur: _nom),
+              _champ('Adresse e-mail', Icons.email,
+                  (v) => v == null || !v.contains('@') ? 'E-mail invalide' : null,
+                  controleur: _email),
+              _champ('Mot de passe', Icons.lock,
+                  (v) => v == null || v.length < 6 ? 'Au moins 6 caractères' : null,
+                  controleur: _motDePasse, cache: true),
               _champ(
                 'Confirmer le mot de passe',
                 Icons.lock_outline,
                 (v) => v != _motDePasse.text
                     ? 'Les mots de passe sont différents'
                     : null,
+                controleur: TextEditingController(),
                 cache: true,
               ),
               ElevatedButton(
