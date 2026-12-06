@@ -1,33 +1,19 @@
 import 'package:flutter/material.dart';
 import '../models/livraison.dart';
 import '../services/panier_service.dart';
-import 'confirmation_screen.dart';
+import 'paiement_screen.dart';
 
-class RecapitulatifScreen extends StatefulWidget {
+class RecapitulatifScreen extends StatelessWidget {
   final Livraison livraison;
 
   const RecapitulatifScreen({super.key, required this.livraison});
 
-  @override
-  State<RecapitulatifScreen> createState() => _RecapitulatifScreenState();
-}
-
-class _RecapitulatifScreenState extends State<RecapitulatifScreen> {
-  int get _frais => widget.livraison.ramassage ? 0 : 10000; // frais fictifs
-  String _paiement = 'livraison';
-
-  void _confirmer() {
-    final numero = panier.confirmerCommande();
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (_) => ConfirmationScreen(numero: numero)),
-      (route) => route.isFirst,
-    );
-  }
+  int get _frais => livraison.ramassage ? 0 : 10000; // frais fictifs
 
   @override
   Widget build(BuildContext context) {
-    final l = widget.livraison;
+    final l = livraison;
+    final total = panier.total + _frais;
 
     return Scaffold(
       appBar: AppBar(
@@ -41,6 +27,8 @@ class _RecapitulatifScreenState extends State<RecapitulatifScreen> {
             Card(
               color: Colors.white,
               child: ListTile(
+                leading:
+                    Text(ligne.key.emoji, style: const TextStyle(fontSize: 30)),
                 title: Text(ligne.key.nom),
                 subtitle: Text('Quantité : ${ligne.value}'),
                 trailing: Text('${ligne.key.prix * ligne.value} GNF'),
@@ -57,24 +45,19 @@ class _RecapitulatifScreenState extends State<RecapitulatifScreen> {
           Text('Sous-total : ${panier.total} GNF'),
           Text('Frais de livraison : $_frais GNF'),
           Text(
-            'Total : ${panier.total + _frais} GNF',
+            'Total : $total GNF',
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
-          const Text('Mode de paiement'),
-          SegmentedButton<String>(
-            segments: const [
-              ButtonSegment(value: 'livraison', label: Text('À la livraison')),
-              ButtonSegment(value: 'mobile', label: Text('Mobile')),
-            ],
-            selected: {_paiement},
-            onSelectionChanged: (choix) =>
-                setState(() => _paiement = choix.first),
-          ),
-          const SizedBox(height: 16),
           ElevatedButton(
-            onPressed: _confirmer,
-            child: const Text('Confirmer la commande'),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>
+                    PaiementScreen(livraison: livraison, total: total),
+              ),
+            ),
+            child: const Text('Passer au paiement'),
           ),
         ],
       ),

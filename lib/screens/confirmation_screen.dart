@@ -15,20 +15,24 @@ class ConfirmationScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.verified_user, size: 100, color: Colors.white),
+              const Icon(Icons.check_circle, size: 100, color: Colors.white),
               const SizedBox(height: 16),
               const Text(
-                'Commande confirmée !',
+                'Paiement réussi, commande confirmée !',
+                textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               Text('Numéro de commande : $numero'),
+              const SizedBox(height: 8),
+              const Text('Vous pouvez l\'annuler depuis Profil → Mes commandes.',
+                  textAlign: TextAlign.center),
               const SizedBox(height: 32),
               ElevatedButton(
                 onPressed: () => Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (_) => const NavigationScreen()),
-                  (route) => route.isFirst,
+                  (route) => false,
                 ),
                 child: const Text("Retour à l'accueil"),
               ),
