@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/categorie.dart';
 import '../models/produit.dart';
-import 'details_screen.dart';
+import '../widgets/carte_produit.dart';
 
 class ProduitsScreen extends StatefulWidget {
   final String? categorie; // null = tous les produits
@@ -16,7 +15,6 @@ class ProduitsScreen extends StatefulWidget {
 class _ProduitsScreenState extends State<ProduitsScreen> {
   String _recherche = '';
 
-  // Ignore les majuscules et les accents
   String _simplifier(String texte) => texte
       .toLowerCase()
       .replaceAll(RegExp('[éèêë]'), 'e')
@@ -24,10 +22,12 @@ class _ProduitsScreenState extends State<ProduitsScreen> {
       .replaceAll('œ', 'oe');
 
   List<Produit> get _resultats {
-    // Quand on tape, on cherche dans tout le magasin
-    if (_recherche.trim().isNotEmpty) {
-      final mot = _simplifier(_recherche.trim());
-      return produits.where((p) => _simplifier(p.nom).contains(mot)).toList();
+    final mot = _simplifier(_recherche.trim());
+    if (mot.isNotEmpty) {
+      // Recherche dans tout le magasin : nom ou catégorie
+      return produits
+          .where((p) => _simplifier('${p.nom} ${p.categorie}').contains(mot))
+          .toList();
     }
     return produits.where((p) {
       if (widget.promotions) return p.enPromotion;
@@ -38,12 +38,11 @@ class _ProduitsScreenState extends State<ProduitsScreen> {
   @override
   Widget build(BuildContext context) {
     final resultats = _resultats;
-    final titre =
-        widget.promotions ? 'Promotions' : widget.categorie ?? 'Recherche';
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(titre),
+        title: Text(
+            widget.promotions ? 'Promotions' : widget.categorie ?? 'Recherche'),
         backgroundColor: Colors.transparent,
       ),
       body: Column(
@@ -63,28 +62,11 @@ class _ProduitsScreenState extends State<ProduitsScreen> {
           Expanded(
             child: resultats.isEmpty
                 ? const Center(child: Text('Aucun produit trouvé'))
-                : ListView.builder(
+                : GridView.builder(
+                    padding: const EdgeInsets.all(8),
+                    gridDelegate: grilleProduits,
                     itemCount: resultats.length,
-                    itemBuilder: (context, i) {
-                      final produit = resultats[i];
-                      return Card(
-                        color: Colors.white,
-                        child: ListTile(
-                          leading: Image.asset(imageCategorie(produit.categorie), width: 48),
-                          title: Text(produit.nom),
-                          subtitle: Text(produit.enPromotion
-                              ? '${produit.prix} GNF (avant ${produit.ancienPrix} GNF)'
-                              : '${produit.prix} GNF'),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => DetailsScreen(produit: produit),
-                            ),
-                          ),
-                        ),
-                      );
-                    },
+                    itemBuilder: (_, i) => CarteProduit(produit: resultats[i]),
                   ),
           ),
         ],
