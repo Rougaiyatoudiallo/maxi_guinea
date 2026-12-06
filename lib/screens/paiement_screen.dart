@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/livraison.dart';
+import '../services/magasin_service.dart';
 import '../services/panier_service.dart';
 import 'confirmation_screen.dart';
 
@@ -110,7 +111,7 @@ class _PaiementScreenState extends State<PaiementScreen> {
     final numero = panier.confirmerCommande(
       paiement: libelle,
       total: widget.total,
-      livraison: '${l.adresse}, ${l.ville} (${l.nom}, ${l.telephone})',
+      livraison: '${l.adresse}, ${l.ville} (${l.nom}, ${l.telephone})${l.ramassage ? '' : ' - Magasin : ${magasinChoisi.actuel.nom}'}',
     );
     Navigator.pushAndRemoveUntil(
       context,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/livraison.dart';
 import '../models/magasin.dart';
+import '../services/magasin_service.dart';
 import 'recapitulatif_screen.dart';
 
 class LivraisonScreen extends StatefulWidget {
@@ -18,7 +19,7 @@ class _LivraisonScreenState extends State<LivraisonScreen> {
   final _ville = TextEditingController();
   final _date = TextEditingController();
   bool _ramassage = false;
-  Magasin _magasin = magasins.first;
+  Magasin _magasin = magasinChoisi.actuel;
 
   @override
   void dispose() {

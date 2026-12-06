@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/categorie.dart';
 import '../models/produit.dart';
+import '../services/magasin_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/carte_produit.dart';
 import 'magasins_screen.dart';
@@ -28,13 +29,6 @@ class AccueilScreen extends StatelessWidget {
         title: const Text('Maxi Guinea'),
         backgroundColor: AppTheme.bleu,
         foregroundColor: Colors.white,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.store),
-            tooltip: 'Nos magasins',
-            onPressed: () => _ouvrir(context, const MagasinsScreen()),
-          ),
-        ],
       ),
       body: ListView(
         children: [
@@ -50,6 +44,20 @@ class AccueilScreen extends StatelessWidget {
                 filled: true,
                 fillColor: Colors.white,
               ),
+            ),
+          ),
+          // Magasin choisi : un clic pour en changer
+          ListenableBuilder(
+            listenable: magasinChoisi,
+            builder: (context, child) => ListTile(
+              tileColor: Colors.white,
+              leading: const Icon(Icons.location_on, color: AppTheme.bleu),
+              title: Text(magasinChoisi.actuel.nom,
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text(
+                  '${magasinChoisi.actuel.quartier} • ${magasinChoisi.actuel.heures}'),
+              trailing: const Text('Changer'),
+              onTap: () => _ouvrir(context, const MagasinsScreen()),
             ),
           ),
           Card(
