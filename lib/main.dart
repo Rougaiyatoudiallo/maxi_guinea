@@ -18,6 +18,15 @@ class MaxiGuineaApp extends StatelessWidget {
       title: 'Maxi Guinea',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.theme,
+      builder: (context, child) => ColoredBox(
+        color: const Color(0xFF12343B),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 430),
+            child: child,
+          ),
+        ),
+      ),
       home: const BienvenueScreen(),
     );
   }

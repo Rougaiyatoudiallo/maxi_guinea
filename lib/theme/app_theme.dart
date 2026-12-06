@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 class AppTheme {
   static const Color fond = Color(0xFF85C9C1);
@@ -7,6 +7,9 @@ class AppTheme {
   static ThemeData get theme => ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: bleu),
         scaffoldBackgroundColor: fond,
+        inputDecorationTheme: InputDecorationTheme(
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+        ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: bleu,
