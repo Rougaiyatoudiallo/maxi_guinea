@@ -4,6 +4,8 @@ import '../models/produit.dart';
 import '../services/magasin_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/carte_produit.dart';
+import '../widgets/bandeau_nouveautes.dart';
+import 'gestion_screen.dart';
 import 'magasins_screen.dart';
 import 'produits_screen.dart';
 
@@ -29,6 +31,13 @@ class AccueilScreen extends StatelessWidget {
         title: const Text('Maxi Guinea'),
         backgroundColor: AppTheme.bleu,
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.inventory_2),
+            tooltip: 'Gestion du catalogue',
+            onPressed: () => ouvrirGestion(context),
+          ),
+        ],
       ),
       body: ListView(
         children: [
@@ -73,6 +82,7 @@ class AccueilScreen extends StatelessWidget {
                   _ouvrir(context, const ProduitsScreen(promotions: true)),
             ),
           ),
+          const BandeauNouveautes(),
           _titre('Nos catégories'),
           Wrap(
             alignment: WrapAlignment.center,

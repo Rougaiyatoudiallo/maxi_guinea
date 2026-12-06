@@ -1,3 +1,6 @@
+import '../services/catalogue_service.dart';
+export '../services/catalogue_service.dart';
+
 class Produit {
   final String nom;
   final String categorie;
@@ -9,10 +12,17 @@ class Produit {
       [this.ancienPrix]);
 
   bool get enPromotion => ancienPrix != null;
+  bool get disponible => catalogue.estDisponible(nom);
+
+  @override
+  bool operator ==(Object other) => other is Produit && other.nom == nom;
+
+  @override
+  int get hashCode => nom.hashCode;
   String get description => '$nom, disponible chez Maxi Guinea.';
 }
 
-const List<Produit> produits = [
+const List<Produit> produitsInitiaux = [
   Produit('Pommes rouges', 'Fruits & Légumes', '\u{1F34E}', 25000, 30000),
   Produit('Pommes vertes', 'Fruits & Légumes', '\u{1F34F}', 26000),
   Produit('Bananes', 'Fruits & Légumes', '\u{1F34C}', 15000),

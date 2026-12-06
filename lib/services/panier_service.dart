@@ -34,6 +34,7 @@ class PanierService extends ChangeNotifier {
   }
 
   void ajouter(Produit produit, int quantite) {
+    if (!produit.disponible) return;
     _articles[produit] = (_articles[produit] ?? 0) + quantite;
     _sauvegarder();
   }
