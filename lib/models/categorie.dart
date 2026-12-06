@@ -8,12 +8,16 @@ class Categorie {
 }
 
 const List<Categorie> categories = [
-  Categorie('Fruits et légumes', 'fruits'),
-  Categorie('Viande', 'viande'),
-  Categorie('Poisson', 'poisson'),
+  Categorie('Fruits & Légumes', 'fruits'),
+  Categorie('Boucherie & Poisson', 'viande'),
   Categorie('Produits laitiers', 'laitiers'),
   Categorie('Boulangerie', 'boulangerie'),
-  Categorie('Hygiène et entretien', 'hygiene'),
+  Categorie('Épicerie', 'epicerie'),
+  Categorie('Boissons', 'boissons'),
+  Categorie('Hygiène & Beauté', 'hygiene'),
+  Categorie('Maison', 'maison'),
+  Categorie('Bébé', 'bebe'),
+  Categorie('Bio & Santé', 'bio'),
 ];
 
 String imageCategorie(String nom) =>

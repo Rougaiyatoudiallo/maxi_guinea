@@ -35,8 +35,7 @@ class BienvenueScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               const Text(
-                'Votre supermarché en ligne pour des produits frais, '
-                'de qualité et à prix accessibles.',
+                'Chaque famille mérite le meilleur, au meilleur prix.',
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 32),
