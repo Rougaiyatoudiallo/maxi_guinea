@@ -1,0 +1,11 @@
+[33mcommit 3d28c51e79ed0f605abd2b10418494c5ee7b562e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: Rougaiyatou <Rougaiyatoudiallo2000@gmail.com>
+Date:   Sat Dec 5 20:12:13 2026 -0500
+
+    Sauvegarde des données avec la base Hive
+
+ linux/flutter/generated_plugins.cmake   |   1 [32m+[m
+ pubspec.lock                            | 279 [32m+++++++++++++++++++++++++++++++[m[31m-[m
+ pubspec.yaml                            |   2 [32m+[m
+ windows/flutter/generated_plugins.cmake |   1 [32m+[m
+ 4 files changed, 282 insertions(+), 1 deletion(-)

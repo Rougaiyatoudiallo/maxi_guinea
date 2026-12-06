@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'screens/bienvenue_screen.dart';
+import 'services/base_de_donnees.dart';
 import 'theme/app_theme.dart';
 
-void main() => runApp(const MaxiGuineaApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await ouvrirBase();
+  runApp(const MaxiGuineaApp());
+}
 
 class MaxiGuineaApp extends StatelessWidget {
   const MaxiGuineaApp({super.key});

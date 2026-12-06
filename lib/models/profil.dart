@@ -1,9 +1,12 @@
-class Profil {
-  String nom;
-  String telephone;
+import '../services/base_de_donnees.dart';
 
-  Profil(this.nom, this.telephone);
+class Profil {
+  String get nom => boite.get('nom', defaultValue: 'Client') as String;
+  set nom(String valeur) => boite.put('nom', valeur);
+
+  String get telephone =>
+      boite.get('telephone', defaultValue: '000 000 000') as String;
+  set telephone(String valeur) => boite.put('telephone', valeur);
 }
 
-// Profil gardé en mémoire (valeurs d'exemple)
-final profil = Profil('Client', '000 000 000');
+final profil = Profil();
