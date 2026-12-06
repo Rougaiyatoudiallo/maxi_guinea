@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/produit.dart';
 import '../services/panier_service.dart';
+import '../widgets/bouton_favori.dart';
 
 class DetailsScreen extends StatefulWidget {
   final Produit produit;
@@ -29,6 +30,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
       appBar: AppBar(
         title: const Text('Détails du produit'),
         backgroundColor: Colors.transparent,
+        actions: [BoutonFavori(produit: widget.produit)],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
