@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../models/categorie.dart';
 import '../models/produit.dart';
 import '../services/panier_service.dart';
 
@@ -34,7 +35,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
-            const Icon(Icons.shopping_bag, size: 100, color: Colors.white),
+            Image.asset(imageCategorie(produit.categorie), height: 180),
             const SizedBox(height: 16),
             Text(produit.nom,
                 style:

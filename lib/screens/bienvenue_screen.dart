@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'connexion_screen.dart';
 import 'navigation_screen.dart';
@@ -19,7 +19,7 @@ class BienvenueScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.shopping_basket, size: 100, color: Colors.white),
+              Image.asset('assets/images/logo.png', height: 160),
               const SizedBox(height: 24),
               const Text(
                 'Bienvenue chez',

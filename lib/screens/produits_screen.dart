@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../models/categorie.dart';
 import '../models/produit.dart';
 import 'details_screen.dart';
 
@@ -69,7 +70,7 @@ class _ProduitsScreenState extends State<ProduitsScreen> {
                       return Card(
                         color: Colors.white,
                         child: ListTile(
-                          leading: const Icon(Icons.shopping_bag),
+                          leading: Image.asset(imageCategorie(produit.categorie), width: 48),
                           title: Text(produit.nom),
                           subtitle: Text(produit.enPromotion
                               ? '${produit.prix} GNF (avant ${produit.ancienPrix} GNF)'

@@ -53,7 +53,7 @@ class AccueilScreen extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(categorie.icone, size: 40, color: AppTheme.bleu),
+                        Expanded(child: Image.asset(categorie.image)),
                         const SizedBox(height: 8),
                         Text(categorie.nom, textAlign: TextAlign.center),
                       ],

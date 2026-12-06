@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/categorie.dart';
-import '../theme/app_theme.dart';
+
 import 'produits_screen.dart';
 
 class CategoriesScreen extends StatelessWidget {
@@ -36,7 +36,7 @@ class CategoriesScreen extends StatelessWidget {
           return Card(
             color: Colors.white,
             child: ListTile(
-              leading: Icon(categorie.icone, color: AppTheme.bleu),
+              leading: Image.asset(categorie.image, width: 48),
               title: Text(categorie.nom),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _voirProduits(context, categorie.nom),
