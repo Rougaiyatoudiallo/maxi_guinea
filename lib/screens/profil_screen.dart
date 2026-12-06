@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import '../models/profil.dart';
 import '../services/compte_service.dart';
+import 'adresses_screen.dart';
+import 'aide_screen.dart';
 import 'bienvenue_screen.dart';
 import 'commandes_screen.dart';
+import 'favoris_screen.dart';
 
 class ProfilScreen extends StatefulWidget {
   const ProfilScreen({super.key});
@@ -48,6 +51,19 @@ class _ProfilScreenState extends State<ProfilScreen> {
     );
   }
 
+  // Une ligne du menu qui ouvre un autre écran
+  Widget _ligne(IconData icone, String titre, Widget ecran) {
+    return ListTile(
+      leading: Icon(icone),
+      title: Text(titre),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => ecran),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -70,14 +86,12 @@ class _ProfilScreenState extends State<ProfilScreen> {
                 child: const Text('Enregistrer'),
               ),
               const SizedBox(height: 16),
-              ListTile(
-                leading: const Icon(Icons.receipt_long),
-                title: const Text('Mes commandes'),
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const CommandesScreen()),
-                ),
-              ),
+              _ligne(Icons.receipt_long, 'Mes commandes',
+                  const CommandesScreen()),
+              _ligne(Icons.favorite, 'Mes favoris', const FavorisScreen()),
+              _ligne(Icons.home, 'Mes adresses de livraison',
+                  const AdressesScreen()),
+              _ligne(Icons.help, 'Aide et assistance', const AideScreen()),
               ListTile(
                 leading: const Icon(Icons.logout),
                 title: const Text('Se déconnecter'),
