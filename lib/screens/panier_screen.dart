@@ -28,6 +28,7 @@ class PanierScreen extends StatelessWidget {
                 Card(
                   color: Colors.white,
                   child: ListTile(
+                    leading: Text(ligne.key.emoji, style: const TextStyle(fontSize: 32)),
                     title: Text(ligne.key.nom),
                     subtitle: Text('${ligne.key.prix} GNF'),
                     trailing: Row(
