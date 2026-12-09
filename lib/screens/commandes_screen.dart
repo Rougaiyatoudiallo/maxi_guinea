@@ -42,45 +42,59 @@ class CommandesScreen extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              for (final c in commandes)
-                Card(
-                  color: Colors.white,
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('${c['numero']} • ${c['date']}',
-                            style:
-                                const TextStyle(fontWeight: FontWeight.bold)),
-                        Text('${c['articles']}'),
-                        Text('Total : ${c['total']} GNF • ${c['paiement']}'),
-                        Text('Réception : ${c['livraison']}'),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Statut : ${c['statut']}',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: c['statut'] == 'Annulée'
-                                ? Colors.red
-                                : Colors.green[800],
-                          ),
-                        ),
-                        if (c['statut'] == 'En préparation')
-                          TextButton.icon(
-                            icon: const Icon(Icons.cancel, color: Colors.red),
-                            label: const Text('Annuler la commande',
-                                style: TextStyle(color: Colors.red)),
-                            onPressed: () =>
-                                _annuler(context, c['numero'] as String),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
+              for (final c in commandes) _carte(context, c),
             ],
           );
         },
+      ),
+    );
+  }
+
+  Widget _carte(BuildContext context, Map<String, dynamic> c) {
+    final montantFinal = c['montantFinal'];
+    final nonPrepares = PanierService.lignesDe(c)
+        .where((l) => l['prepare'] == false)
+        .map((l) => l['nom'])
+        .toList();
+
+    return Card(
+      color: Colors.white,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('${c['numero']} • ${c['date']}',
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            Text('${c['articles']}'),
+            Text(montantFinal == null
+                ? 'Montant estimé : ${c['total']} GNF • ${c['paiement']}'
+                : 'Montant final : $montantFinal GNF '
+                    '(estimé : ${c['total']} GNF) • ${c['paiement']}'),
+            if (c['etatPaiement'] != null) Text('${c['etatPaiement']}'),
+            if (nonPrepares.isNotEmpty)
+              Text('Non préparés (non facturés) : ${nonPrepares.join(', ')}',
+                  style: const TextStyle(color: Colors.deepOrange)),
+            Text('Réception : ${c['livraison']}'),
+            const SizedBox(height: 4),
+            Text(
+              'Statut : ${c['statut']}',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: c['statut'] == 'Annulée'
+                    ? Colors.red
+                    : Colors.green[800],
+              ),
+            ),
+            if (c['statut'] == 'En préparation')
+              TextButton.icon(
+                icon: const Icon(Icons.cancel, color: Colors.red),
+                label: const Text('Annuler la commande',
+                    style: TextStyle(color: Colors.red)),
+                onPressed: () => _annuler(context, c['numero'] as String),
+              ),
+          ],
+        ),
       ),
     );
   }
