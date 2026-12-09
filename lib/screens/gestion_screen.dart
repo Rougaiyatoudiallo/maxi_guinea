@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/categorie.dart';
 import '../models/produit.dart';
+import 'preparation_screen.dart';
 
 // Code de démonstration : à remplacer par un vrai rôle administrateur
 const _codeGestion = 'maxi2026';
@@ -64,6 +65,16 @@ class GestionScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Gestion du catalogue'),
         backgroundColor: Colors.transparent,
+        actions: [
+          IconButton(
+            tooltip: 'Commandes à préparer',
+            icon: const Icon(Icons.shopping_basket),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const PreparationScreen()),
+            ),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         icon: const Icon(Icons.add),
