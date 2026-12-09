@@ -111,6 +111,7 @@ class _PaiementScreenState extends State<PaiementScreen> {
     final numero = panier.confirmerCommande(
       paiement: libelle,
       total: widget.total,
+      differe: _mode != 'livraison',
       livraison: '${l.adresse}, ${l.ville} (${l.nom}, ${l.telephone})${l.ramassage ? '' : ' - Magasin : ${magasinChoisi.actuel.nom}'}',
     );
     Navigator.pushAndRemoveUntil(
@@ -171,7 +172,7 @@ class _PaiementScreenState extends State<PaiementScreen> {
         const Padding(
           padding: EdgeInsets.only(bottom: 16),
           child: Text('Entrez votre numéro Orange Money et votre code secret '
-              'pour confirmer le paiement.'),
+              'pour réserver le paiement (débité après la préparation).'),
         ),
         _champ(
           'Numéro Orange Money (9 chiffres)',
@@ -212,11 +213,12 @@ class _PaiementScreenState extends State<PaiementScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Total à payer : ${widget.total} GNF',
+              Text('Montant estimé : ${widget.total} GNF',
                   style: const TextStyle(
                       fontSize: 22, fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
-              const Text('Mode démonstration : aucun vrai paiement. '
+              const Text('Votre paiement est seulement réservé : le montant réel est débité après la préparation de votre commande, selon les articles réellement préparés. '
+                  'Mode démonstration : aucun vrai paiement. '
                   'N\'entrez jamais votre vraie carte.'),
               const SizedBox(height: 16),
               Wrap(
@@ -242,7 +244,7 @@ class _PaiementScreenState extends State<PaiementScreen> {
                   onPressed: _payer,
                   child: Text(_mode == 'livraison'
                       ? 'Confirmer la commande'
-                      : 'Payer ${widget.total} GNF'),
+                      : 'Réserver mon paiement et commander'),
                 ),
               ),
             ],
